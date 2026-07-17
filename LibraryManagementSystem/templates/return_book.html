@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Return Book | Library Management System{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="bi bi-box-arrow-in-left text-primary me-2"></i>Return Book</h2>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% if issued_list %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for issue in issued_list %}
+                    <tr>
+                        <td>{{ issue.id }}</td>
+                        <td class="fw-semibold">{{ issue.student_name }}</td>
+                        <td>{{ issue.book.title if issue.book else 'Unknown' }}</td>
+                        <td>{{ issue.issue_date.strftime('%d %b %Y') }}</td>
+                        <td>
+                            {{ issue.due_date.strftime('%d %b %Y') }}
+                            {% if issue.due_date < today %}
+                            <span class="badge bg-danger-subtle text-danger ms-1">Overdue</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge bg-warning-subtle text-warning">Issued</span></td>
+                        <td class="text-center">
+                            <form method="POST" action="{{ url_for('return_book') }}" class="d-inline return-form">
+                                <input type="hidden" name="issue_id" value="{{ issue.id }}">
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-check2-circle me-1"></i>Mark Returned
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-5 mb-0">
+            <i class="bi bi-check2-circle fs-1 d-block mb-2 text-success"></i>
+            No books are currently issued. All caught up!
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

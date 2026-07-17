@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Library Management System{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="bi bi-speedometer2 text-primary me-2"></i>Dashboard</h2>
+
+<!-- Stat Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-collection"></i></div>
+                <div class="ms-3">
+                    <h3 class="fw-bold mb-0">{{ stats.total_books }}</h3>
+                    <p class="text-muted small mb-0">Total Books</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-check2-circle"></i></div>
+                <div class="ms-3">
+                    <h3 class="fw-bold mb-0">{{ stats.available_books }}</h3>
+                    <p class="text-muted small mb-0">Available Books</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-box-arrow-up-right"></i></div>
+                <div class="ms-3">
+                    <h3 class="fw-bold mb-0">{{ stats.issued_books }}</h3>
+                    <p class="text-muted small mb-0">Issued Books</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-box-arrow-in-left"></i></div>
+                <div class="ms-3">
+                    <h3 class="fw-bold mb-0">{{ stats.returned_books }}</h3>
+                    <p class="text-muted small mb-0">Returned Books</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Chart -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-pie-chart text-primary me-2"></i>Books by Category</h6>
+                {% if chart_labels %}
+                <canvas id="categoryChart" height="220"></canvas>
+                {% else %}
+                <p class="text-muted text-center py-5 mb-0">No data available yet. Add books to see the chart.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Issues -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-2"></i>Recent Issue Activity</h6>
+                {% if recent_issues %}
+                <ul class="list-group list-group-flush">
+                    {% for issue in recent_issues %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <div>
+                            <span class="fw-semibold">{{ issue.student_name }}</span>
+                            <br>
+                            <span class="text-muted small">{{ issue.book.title if issue.book else 'Unknown' }}</span>
+                        </div>
+                        {% if issue.status == 'Issued' %}
+                        <span class="badge bg-warning-subtle text-warning">Issued</span>
+                        {% else %}
+                        <span class="badge bg-success-subtle text-success">Returned</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted text-center py-5 mb-0">No issue activity yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if chart_labels %}
+<script>
+    const ctx = document.getElementById('categoryChart');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: {{ chart_labels | tojson }},
+            datasets: [{
+                data: {{ chart_values | tojson }},
+                backgroundColor: ['#0d6efd', '#6ea8fe', '#a9c9ff', '#3d8bfd', '#0a58ca', '#89b8ff'],
+                borderWidth: 2,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { font: { family: 'Poppins' } } }
+            }
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

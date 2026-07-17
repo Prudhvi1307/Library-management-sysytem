@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Home | Library Management System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section rounded-4 p-4 p-md-5 mb-5 text-white">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="fw-bold display-6 mb-3">Welcome to LibrarySys</h1>
+            <p class="lead mb-4">
+                A simple, modern and reliable Library Management System to manage books,
+                track issues &amp; returns, and keep your library organized.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('books') }}" class="btn btn-light btn-lg fw-semibold">
+                    <i class="bi bi-journal-bookmark me-1"></i> View Books
+                </a>
+                <a href="{{ url_for('add_book') }}" class="btn btn-outline-light btn-lg fw-semibold">
+                    <i class="bi bi-plus-circle me-1"></i> Add Book
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+            <i class="bi bi-book hero-icon"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row g-4 mb-5">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-collection text-primary fs-2"></i>
+                <h3 class="fw-bold mt-2 mb-0">{{ stats.total_books }}</h3>
+                <p class="text-muted small mb-0">Total Books</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-check2-circle text-success fs-2"></i>
+                <h3 class="fw-bold mt-2 mb-0">{{ stats.available_books }}</h3>
+                <p class="text-muted small mb-0">Available</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-box-arrow-up-right text-warning fs-2"></i>
+                <h3 class="fw-bold mt-2 mb-0">{{ stats.issued_books }}</h3>
+                <p class="text-muted small mb-0">Issued</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card h-100 text-center border-0 shadow-sm">
+            <div class="card-body">
+                <i class="bi bi-box-arrow-in-left text-info fs-2"></i>
+                <h3 class="fw-bold mt-2 mb-0">{{ stats.returned_books }}</h3>
+                <p class="text-muted small mb-0">Returned</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recently Added Books -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0"><i class="bi bi-clock-history text-primary me-2"></i>Recently Added Books</h4>
+    <a href="{{ url_for('books') }}" class="btn btn-sm btn-outline-primary">View All</a>
+</div>
+
+<div class="row g-4">
+    {% for book in recent_books %}
+    <div class="col-md-6 col-lg-3">
+        <div class="card book-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <span class="badge bg-primary-subtle text-primary mb-2">{{ book.category }}</span>
+                <h6 class="fw-bold mb-1">{{ book.title }}</h6>
+                <p class="text-muted small mb-1"><i class="bi bi-person me-1"></i>{{ book.author }}</p>
+                <p class="text-muted small mb-0"><i class="bi bi-box-seam me-1"></i>{{ book.available }} / {{ book.quantity }} available</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-light border text-center">No books added yet. <a href="{{ url_for('add_book') }}">Add your first book</a>.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

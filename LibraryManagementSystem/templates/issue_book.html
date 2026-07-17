@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Issue Book | Library Management System{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="bi bi-box-arrow-up-right text-primary me-2"></i>Issue Book</h2>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('issue_book') }}" class="needs-validation" novalidate id="issueForm">
+                    <div class="mb-3">
+                        <label class="form-label">Student Name <span class="text-danger">*</span></label>
+                        <input type="text" name="student_name" class="form-control" required placeholder="Enter student full name">
+                        <div class="invalid-feedback">Please enter the student's name.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Book <span class="text-danger">*</span></label>
+                        <select name="book_id" class="form-select" required>
+                            <option value="" selected disabled>-- Choose a book --</option>
+                            {% for book in books %}
+                            <option value="{{ book.id }}">{{ book.title }} ({{ book.available }} available)</option>
+                            {% endfor %}
+                        </select>
+                        <div class="invalid-feedback">Please select a book.</div>
+                        {% if not books %}
+                        <div class="form-text text-danger">No books are currently available to issue.</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Issue Date <span class="text-danger">*</span></label>
+                            <input type="date" name="issue_date" id="issueDate" class="form-control" required>
+                            <div class="invalid-feedback">Please select the issue date.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Due Date <span class="text-danger">*</span></label>
+                            <input type="date" name="due_date" id="dueDate" class="form-control" required>
+                            <div class="invalid-feedback">Please select a valid due date.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="{{ url_for('books') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4" {% if not books %}disabled{% endif %}>
+                            <i class="bi bi-box-arrow-up-right me-1"></i>Issue Book
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Default issue date = today, due date = today + 14 days
+    document.addEventListener('DOMContentLoaded', function () {
+        const issueDateInput = document.getElementById('issueDate');
+        const dueDateInput = document.getElementById('dueDate');
+        const today = new Date();
+        const due = new Date();
+        due.setDate(today.getDate() + 14);
+
+        const formatDate = (d) => d.toISOString().split('T')[0];
+        issueDateInput.value = formatDate(today);
+        dueDateInput.value = formatDate(due);
+    });
+</script>
+{% endblock %}

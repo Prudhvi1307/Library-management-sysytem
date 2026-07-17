@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}About | Library Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>About This Project</h2>
+                <p class="text-muted">
+                    <strong>LibrarySys</strong> is a beginner-friendly Library Management System built as a
+                    college project. It demonstrates core web development concepts using a simple, clean
+                    and modern tech stack.
+                </p>
+
+                <h5 class="fw-bold mt-4">Tech Stack</h5>
+                <div class="row g-3 mt-1">
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded-3 text-center h-100">
+                            <i class="bi bi-filetype-html fs-3 text-primary"></i>
+                            <p class="small mb-0 mt-1 fw-semibold">HTML5 &amp; CSS3</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded-3 text-center h-100">
+                            <i class="bi bi-bootstrap fs-3 text-primary"></i>
+                            <p class="small mb-0 mt-1 fw-semibold">Bootstrap 5</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded-3 text-center h-100">
+                            <i class="bi bi-filetype-py fs-3 text-primary"></i>
+                            <p class="small mb-0 mt-1 fw-semibold">Python Flask</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded-3 text-center h-100">
+                            <i class="bi bi-database fs-3 text-primary"></i>
+                            <p class="small mb-0 mt-1 fw-semibold">SQLite</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded-3 text-center h-100">
+                            <i class="bi bi-diagram-3 fs-3 text-primary"></i>
+                            <p class="small mb-0 mt-1 fw-semibold">SQLAlchemy ORM</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 bg-light rounded-3 text-center h-100">
+                            <i class="bi bi-braces fs-3 text-primary"></i>
+                            <p class="small mb-0 mt-1 fw-semibold">Jinja2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mt-4">Core Features</h5>
+                <ul class="text-muted">
+                    <li>Dashboard with live statistics and category chart</li>
+                    <li>Complete CRUD operations for managing books</li>
+                    <li>Issue book workflow with automatic copy tracking</li>
+                    <li>Return book workflow with status updates</li>
+                    <li>Search books by title, author, or category</li>
+                    <li>Responsive, modern UI built with Bootstrap 5</li>
+                </ul>
+
+                <div class="alert alert-primary mt-4 mb-0">
+                    <i class="bi bi-mortarboard-fill me-2"></i>
+                    Created as a B.Tech college project to practice full-stack web development concepts.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
